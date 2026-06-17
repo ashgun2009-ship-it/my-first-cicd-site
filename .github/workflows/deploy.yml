@@ -1,0 +1,30 @@
+name: Deploy Website to GitHub Pages
+
+# 1. Запускати пайплайн, коли хтось робить push у гілку main
+on:
+  push:
+    branches: ["main"]
+
+# 2. Даємо роботу права на публікацію сайту
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Скачуємо код з репозиторію
+        uses: actions/checkout@v4
+
+      - name: 🌐 Налаштовуємо GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: 📦 Запаковуємо файли сайту в архів
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.' # Копіюємо все з поточної папки
+
+      - name: 🚀 Деплоїмо (викочуємо) сайт в інтернет
+        uses: actions/deploy-pages@v4
